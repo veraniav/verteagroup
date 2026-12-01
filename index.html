@@ -210,7 +210,7 @@ button,input{font-family:inherit}
   var FORM_ENDPOINT = 'https://formsubmit.co/ajax/verania@gescal.com';
   var QUESTIONS = [
     {id:'industry',title:'What type of business do you run?',hint:'Choose the closest match.',multi:false,opts:[['manufacturing','Manufacturing'],['logistics','Logistics and distribution'],['retail','Retail and wholesale'],['oilgas','Oil & gas and energy'],['construction','Construction and engineering'],['healthcare','Healthcare services'],['comida','Food service and hospitality'],['legal','Professional services (legal, accounting, consulting)'],['marketing','Marketing and advertising agency'],['realestate','Real estate'],['otro','Other industry']]},
-    {id:'team',title:'How many people work with you?',hint:'Including yourself.',multi:false,opts:[['Just me','Just me'],['2 to 5 people','2 to 5 people'],['6 to 15 people','6 to 15 people'],['More than 15 people','More than 15 people']]},
+    {id:'team',title:'How many people work with you?',hint:'Including yourself.',multi:false,opts:[['Just me','Just me'],['Less than 10 people','Less than 10 people'],['10 to 50 people','10 to 50 people'],['50 to 100 people','50 to 100 people'],['More than 100 people','More than 100 people']]},
     {id:'needs',title:'What do you want to manage better?',hint:'You can choose several.',multi:true,opts:[['Clients and follow-up','Clients and follow-up'],['Sales and orders','Sales and orders'],['Team tasks','Team tasks'],['Inventory or resources','Inventory or resources'],['Payments and collections','Payments and collections'],['Reports and metrics','Reports and metrics']]},
     {id:'tool',title:'How do you manage this today?',hint:'More common than you think.',multi:false,opts:[['Excel / Google Sheets','Excel / Google Sheets'],['WhatsApp and paper','WhatsApp and paper'],['Other software','Other software'],['No formal system','No formal system']]},
     {id:'when',title:'When do you want to start?',hint:'This helps us plan delivery.',multi:false,opts:[['This week','This week'],['This month','This month'],['Just exploring for now','Just exploring for now']]}
@@ -279,7 +279,7 @@ button,input{font-family:inherit}
 
   function renderResult() {
     var a = state.ans, tplKey = a.industry || 'otro', tpl = TPL[tplKey];
-    var summary = a.team === 'More than 15 people'
+    var summary = ['10 to 50 people','50 to 100 people','More than 100 people'].indexOf(a.team) > -1
       ? 'For teams of more than 15 people, we start with a diagnostic: we review every operational area of your business, identify bottlenecks and opportunities for improvement, and then recommend the right combination of tools for your operation. Depending on your answers, that may include Monday.com, Notion, Make, integrations and automations, chatbots, or AI agents.'
       : 'Based on your answers, we would build a system that replaces ' + (a.tool || 'your current setup') + ' and centralizes your operation.';
     $('r-title').textContent = tpl.title;
